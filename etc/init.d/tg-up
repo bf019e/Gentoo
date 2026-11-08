@@ -1,0 +1,29 @@
+#!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+name="Tg-Up daemon"
+description=""
+command=/usr/bin/tg-up
+command_args="${tg-up_args}"
+
+depend() {
+	need localmount
+}
+
+start() {
+    ebegin "Tg-Up Daemon Started"
+
+    mkdir -p /sys/fs/cgroup/tg-up
+
+    echo "+memory" > /sys/fs/cgroup/cgroup.subtree_control
+
+    echo 268435456 > /sys/fs/cgroup/tg-up/memory.max
+
+    eend $?
+}
+
+stop() {
+	ebegin "Tg-Up Daemon Stop"
+	rmdir /sys/fs/cgroup/tg-up 2>/dev/null
+}
