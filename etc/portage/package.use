@@ -54,9 +54,10 @@ gnome-base/gvfs udisks fuse mtp
 www-client/librewolf l10n_es-MX
 media-libs/libvpx postproc
 
-#Japanese Fonts
+#Fonts
 media-fonts/noto-cjk X
 media-fonts/ja-ipafonts X
+media-fonts/crosextrafonts-caladea X
 
 #libre Office
 app-office/libreoffice-bin l10n_es
@@ -71,3 +72,13 @@ media-sound/opus-tools flac
 #Catalyst
 sys-apps/util-linux python
 sys-boot/grub grub_platforms_efi-32
+
+#Gimp
+media-gfx/gimp X alsa heif jpeg2k jpegxl webp
+app-text/poppler cairo
+media-libs/babl lcms
+media-libs/gegl lcms cairo
+
+#Audacity
+media-sound/audacity alsa ffmpeg opus id3tag
+media-libs/portaudio alsa

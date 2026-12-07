@@ -1,0 +1,28 @@
+#!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+name="zram daemon"
+description=""
+command=/usr/bin/zram
+command_args="${zram_args}"
+
+depend() {
+	before swap
+}
+
+start() {
+	ebegin "Starting Zram"
+	modprobe zram
+	zramctl --find --size 6G --algorithm zstd >/dev/null
+	mkswap /dev/zram0 >/dev/null
+	swapon --priority 100 /dev/zram0
+	eend #?
+}
+
+stop () {
+	ebegin "Stopping Zram"
+	swapoff /dev/zram0
+	zramctl --reset /dev/zram0
+	eend $?
+}

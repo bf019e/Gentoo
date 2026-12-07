@@ -1,2 +1,2 @@
 # Hostname fallback if /etc/hostname does not exist
-hostname="CQ43"
+hostname="CQ43-210LA"

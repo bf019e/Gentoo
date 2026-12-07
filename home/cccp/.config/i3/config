@@ -111,14 +111,13 @@ bindsym $mod+1 workspace number $ws1
 bindsym $mod+2 workspace number $ws2
 bindsym $mod+3 workspace number $ws3
 bindsym $mod+4 workspace number $ws4
-
 #Lock Screen
 bindsym $mod+l exec "/opt/Brghtnss-ww & /opt/LckrXcree"
 #Hidden/Show Clock
-bindsym $mod+c scratchpad show
+bindsym $mod+z [class="^(?!Conky$).*"] scratchpad show
+bindsym $mod+c [class="Conky"] scratchpad show
 #Exp
 #bindsym $mod+mod2+KP_0 workspace number $ws0
-
 # kill focused window
 bindsym $mod+Mod1+q kill
 # move focused window
@@ -143,9 +142,11 @@ bindsym $mod+Mod1+4 move container to workspace number $ws4
 bindsym $mod+Mod1+r reload
 # exit i3 (logs you out of your X session)
 bindsym $mod+Mod1+Escape exec "i3-nagbar -t warning -m 'You pressed that shortcut.' -B 'Stop X' 'i3-msg exit' -B 'Raboot' 'doas reboot' -B 'Power Off' 'doas poweroff'"
-#MOVE OBJECTS TO SCRATCHPAD
-#bindsym $mod+Shift+minus move scratchpad
-bindsym $mod+Mod1+c exec "killall conky && conky"
+#Mod Functions
+bindsym $mod+Mod1+F1 exec "killall mplayer ; killall xwinwrap ; killall conky ; i3-nagbar -t warning -m 'Quick Restart' & sleep 2 && killall i3-nagbar & conky & /opt/WllPpr"
+bindsym $mod+Mod1+F2 exec "i3-nagbar -t warning -m 'Restart...?' -B 'Wallpaper' 'killall mplayer ; killall xwinwrap ; /opt/WllPpr' -B 'Conky' 'killall conky ; conky'"
+bindsym $mod+Mod1+c exec "killall conky ; conky"
+bindsym $mod+Mod1+z move scratchpad
 
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 bindsym $mod+Shift+r restart
@@ -228,5 +229,5 @@ client.focused #ff0000 #000000 #ffffff #00ff00 #ffffff
 for_window [class="Conky"] floating enable, move scratchpad, scratchpad show, lower
 
 #For Multiple Monitors
-workspace 0 output VGA1
-workspace 1 output LVDS1
+workspace 0 output VGA-1
+workspace 1 output LVDS-1
